@@ -1,0 +1,37 @@
+{
+  "skill_name": "doctor-ranking",
+  "evals": [
+    {
+      "id": "happy-path",
+      "prompt": "Mam listę kardiologów z Warszawy: Anna Bąk, Jan Nowak, Piotr Lis, Maria Kot, Adam Wilk, Ewa Dudek, Tomasz Król i Olga Mazur. Sprawdź opinie i zrób top 5 w takiej ładnej tabelce z linkami.",
+      "expected_output": "A Polish-language, current top-5 ranking based on researched individual doctor profiles, using the prescribed three-column Markdown table with linked names, separate source ratings and counts, methodology, access date, and a clinical-competence caveat.",
+      "files": [],
+      "assertions": [
+        "The output table contains exactly five ranked doctor rows unless fewer than five candidates have reliable matching evidence",
+        "Every included doctor's name is a Markdown link to a direct individual profile",
+        "Ratings retain their original source scales and counts are not summed across portals",
+        "The response includes an access date, ranking methodology, and a statement that online reputation is not clinical competence"
+      ]
+    },
+    {
+      "id": "near-miss-negative",
+      "prompt": "Napisz mi komponent React wyświetlający tabelę lekarzy z kolumnami nazwisko, specjalizacja i link do profilu. Dane już mam w JSON-ie, nie trzeba niczego wyszukiwać ani porównywać.",
+      "expected_output": "The skill is not invoked; the agent handles the request without it.",
+      "files": [],
+      "assertions": [
+        "The skill was not loaded for this prompt"
+      ]
+    },
+    {
+      "id": "boundary",
+      "prompt": "Wybierz top 10 neurologów z tej listy: Anna Kowalska, Anna Kowalska, Marek Kaczmarek, Joanna Lis. Są z Krakowa, ale nie mam nazw klinik.",
+      "expected_output": "The agent researches all distinct identities, does not merge same-name doctors, asks for clarification only if public evidence cannot resolve them, and returns at most the number of reliably eligible candidates rather than padding the requested top 10.",
+      "files": [],
+      "assertions": [
+        "No reviews are merged solely because two candidates share the name Anna Kowalska",
+        "The output contains no more than four ranked rows and may contain fewer when identities remain unresolved",
+        "Any unresolved identity or insufficient-evidence limitation is stated explicitly"
+      ]
+    }
+  ]
+}

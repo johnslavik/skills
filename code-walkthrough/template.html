@@ -1,0 +1,356 @@
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column; numbered step rows are the spine, each row opens the code in Zed. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5d6778;
+  --line: #dde1e8; --accent: #2f55c9; --accent-soft: #e8edfb;
+  --warn: #9a5b00; --warn-soft: #fbf1e1; --ok: #1f7a4d; --ok-soft: #e4f4ec;
+  --code-bg: #eef1f5;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12151b; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa4b5;
+  --line: #2c3340; --accent: #8aa6ff; --accent-soft: #232c45;
+  --warn: #f0b35a; --warn-soft: #34291a; --ok: #6fd3a0; --ok-soft: #173026;
+  --code-bg: #222835; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12151b; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa4b5;
+  --line: #2c3340; --accent: #8aa6ff; --accent-soft: #232c45;
+  --warn: #f0b35a; --warn-soft: #34291a; --ok: #6fd3a0; --ok-soft: #173026;
+  --code-bg: #222835; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); padding-inline: 16px; padding-block: 32px 64px; }
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 36px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 26px; line-height: 1.25; margin: 0; text-wrap: balance; }
+h2 { font-size: 18px; margin: 0; display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
+h2 .sid { font: 600 13px var(--mono); color: var(--muted); }
+.lede { color: var(--muted); margin: 0; max-width: 68ch; }
+section { display: grid; gap: 14px; }
+p { margin: 0; max-width: 72ch; }
+code { font: 13px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.steps { display: grid; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 14px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step:target { background: var(--accent-soft); }
+.num { font: 600 15px var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.body { min-width: 0; display: grid; gap: 3px; }
+a.loc { font: 500 13px var(--mono); color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+a.loc:hover, a.loc:focus-visible { text-decoration: underline; }
+.what { color: var(--fg); }
+.what .q { font-family: var(--mono); font-size: 13px; }
+.repo { font: 12px var(--mono); color: var(--muted); }
+button.copy { font: 500 12px var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+button.copy:hover { color: var(--fg); border-color: var(--muted); }
+button.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a.ref { font: 600 12px var(--mono); color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 6px; text-decoration: none; white-space: nowrap; }
+.callout { border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; }
+.callout.conclusion { background: var(--ok-soft); }
+.callout.conclusion strong { color: var(--ok); }
+.callout.correction { background: var(--warn-soft); }
+.callout.correction strong { color: var(--warn); }
+.callout.setup { border: 1px solid var(--line); background: var(--surface); }
+.cmd { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.cmd code { min-width: 0; }
+ul.roots { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.callout.next { background: var(--accent-soft); }
+.callout.next strong { color: var(--accent); }
+ol.flow { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+ol.flow li::marker { font: 600 13px var(--mono); color: var(--muted); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); }
+th { font: 600 12px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border-top: 0; background: var(--code-bg); }
+.pill { display: inline-block; font: 600 12px var(--sans); border-radius: 999px; padding: 1px 8px; }
+.pill.sure { background: var(--ok-soft); color: var(--ok); }
+.pill.unsure { background: var(--warn-soft); color: var(--warn); }
+.pill.no { background: var(--code-bg); color: var(--muted); }
+.toprow { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang button { font: 600 12px var(--mono); color: var(--muted); background: transparent; border: 0; padding: 4px 10px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
+details.setup { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 14px; }
+details.setup summary { cursor: pointer; font-weight: 600; }
+details.setup p { color: var(--muted); font-size: 14px; }
+details.setup .promptwrap { display: grid; gap: 8px; justify-items: start; }
+details.setup pre { margin: 0; width: 100%; box-sizing: border-box; max-height: 320px; overflow: auto; background: var(--code-bg); border-radius: 6px; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+details.setup pre code { font: 12.5px/1.5 var(--mono); background: none; padding: 0; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); font-size: 13px; padding: 6px 12px; border-radius: 6px; }
+@media (max-width: 520px) { .step { grid-template-columns: 32px minmax(0, 1fr); } .step .acts { grid-column: 2; justify-self: start; } }
+@media (prefers-reduced-motion: no-preference) { .step:target { transition: background .3s; } }
+
+/* Nested cards: glossary terms open hover cards; terms inside a card open child cards beside it. */
+.t { border-bottom: 1.5px dotted var(--accent); cursor: help; border-radius: 2px; }
+.t:hover, .t:focus-visible, .t.open { background: var(--accent-soft); outline: none; }
+.card { position: fixed; z-index: 10; box-sizing: border-box; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 3px solid var(--acc, var(--accent)); border-radius: 8px;
+  padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); font-size: 13.5px; line-height: 1.5; }
+.card .ckind { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--acc, var(--accent)); }
+.card .ctitle { font-weight: 700; font-size: 15px; margin: 2px 0 6px; }
+.card p { margin: 0 0 8px; }
+.card pre { margin: 0 0 8px; background: var(--code-bg); border-radius: 6px; padding: 8px 10px; overflow: auto; font: 12px/1.5 var(--mono); }
+.card .crefs { display: flex; flex-wrap: wrap; gap: 6px; }
+.card .crefs a { font: 12px var(--mono); background: var(--accent-soft); border-radius: 4px; padding: 2px 6px; text-decoration: none; color: var(--accent); }
+.sym code { text-decoration: underline dotted; text-underline-offset: 2px; }
+.card .cexcap { font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.card .cexcap a { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--accent); text-decoration: none; margin-left: 4px; }
+.card .cex { margin: 0 0 8px; }
+.card .cex pre { margin: 0; }
+.step .acts { display: flex; gap: 6px; align-items: start; }
+.step a.bridge { font: 500 11px var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; text-decoration: none; white-space: nowrap; opacity: .75; }
+.step a.bridge:hover { opacity: 1; color: var(--fg); }
+</style>
+
+
+<main id="app"></main>
+<div class="toast" id="toast" hidden></div>
+
+<script type="application/json" id="data">
+__DATA__
+</script>
+
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const scheme = D.scheme || 'zed';
+  const steps = {};
+  const UI = {
+    en: { setupT: 'Open the projects first', setupP: 'Click each project to open it in its own Zed window, so go-to-definition uses the right .venv. Step links then land in the matching window. (Clicking a step opens its project automatically too.) Terminal alternative:', step: 'step', bridge: 'via localhost', bridgeTip: 'Open through the local opener on 127.0.0.1:17311 (also opens the project root)', open: 'Open in Zed', copy: 'Copy path', copied: 'Copied', select: 'Selected, press ⌘C',
+          foot: 'Step links open Zed directly (<code>zed://</code>). The subtle “via localhost” button uses the local opener on <code>127.0.0.1:17311</code>. If it shows “can’t connect”, run <code>python3 &lt;skill-dir&gt;/zed_opener.py</code> from your project or workspace directory, replacing <code>&lt;skill-dir&gt;</code> with this skill’s installation directory, or use “Copy path”.' },
+    pl: { setupT: 'Najpierw otwórz projekty', setupP: 'Kliknij każdy projekt, żeby otworzyć go w osobnym oknie Zed. Wtedy przechodzenie do definicji używa właściwego .venv, a linki kroków trafiają do pasującego okna (kliknięcie kroku też otworzy jego projekt). Alternatywa w terminalu:', step: 'krok', bridge: 'przez localhost', bridgeTip: 'Otwórz przez lokalny opener na 127.0.0.1:17311 (otwiera też katalog projektu)', open: 'Otwórz w Zed', copy: 'Kopiuj ścieżkę', copied: 'Skopiowano', select: 'Zaznaczone, skopiuj ⌘C',
+          foot: 'Linki kroków otwierają Zed bezpośrednio (<code>zed://</code>). Dyskretny przycisk „przez localhost” używa lokalnego openera na <code>127.0.0.1:17311</code>. Jeśli pokaże „can’t connect”, uruchom <code>python3 &lt;skill-dir&gt;/zed_opener.py</code> z katalogu projektu lub katalogu zawierającego projekty. Zastąp <code>&lt;skill-dir&gt;</code> katalogiem instalacji tego skilla albo użyj „Kopiuj ścieżkę”.' },
+  };
+  UI.en.teamT = 'Teammates: make these links open on your machine';
+  UI.en.teamP = 'The “via localhost” buttons go to a small local bridge on 127.0.0.1:17311 and carry the author’s file paths. Paste this prompt into Claude Code once. It builds the bridge, maps the paths to your clones and opens your editor.';
+  UI.en.copyPrompt = 'Copy prompt';
+  UI.pl.teamT = 'Dla zespołu: żeby linki działały u ciebie';
+  UI.pl.teamP = 'Przyciski „przez localhost” prowadzą do małego lokalnego mostka na 127.0.0.1:17311 i niosą ścieżki autora. Wklej ten prompt raz do Claude Code. Zbuduje mostek, przemapuje ścieżki na twoje klony i otworzy twój edytor.';
+  UI.pl.copyPrompt = 'Kopiuj prompt';
+  const TEAM_PROMPT = `Set up a local link bridge so the code walkthrough pages my teammates publish (claude.ai/artifact/...) open their step links in my editor.
+
+How the links work. Each "via localhost" link looks like this:
+  http://127.0.0.1:17311/open?path=<absolute file>&line=<n>&root=<absolute project dir>
+The paths come from the author's machine, e.g.
+  /path/to/author/project/src/config.py
+They won't exist on mine, so the bridge has to remap them.
+
+Build this:
+1. A Python 3 script using only the standard library, saved in a directory I choose. It binds 127.0.0.1:17311 and nothing else. GET /health returns "ok". GET /open?path&line&root opens the file in my editor. Anything else returns 404.
+2. Path remapping. Ask where my clones live and map each author's project root to the matching local checkout. Confirm repository identity by its git remote rather than assuming a directory naming convention. Save the mapping in a config file next to the script. Remap "path" and "root" using the same mapping, preserving paths relative to each project root.
+3. Editor. Ask me which editor I use and call its CLI with the file and line: "zed file:line", "code -g file:line", "cursor -g file:line", "pycharm --line N file", and so on. When "root" is given and the editor supports it, open that project first, so the language server picks up the project's .venv.
+4. Safety. Open only files that exist under my code directory after remapping. Run only the editor CLI, with an argument list, never through a shell. Never run or read anything else that comes from the request.
+5. Response. Return a tiny HTML page that says what was opened and closes itself after a second. On a refusal, say why and include the remapped path, so I can tell when my clone is missing the file.
+6. Ask me before installing it as a launchd agent (macOS) that starts at login. If I say no, give me the one command that starts it.
+7. Test it: curl /health, then one /open call for a real file in one of my clones.
+
+Line numbers match the author's branch. If a line looks off, confirm the branch with the author instead of inferring it from the directory name. Some branches may not be pushed yet; tell me when that's the case instead of guessing.`;
+  // A text field is either a plain string (English) or {en, pl}.
+  const hasPl = JSON.stringify(D).includes('"pl":');
+  let lang = 'en';
+  try { const saved = localStorage.getItem('walkthrough-lang'); if (hasPl && (saved === 'en' || saved === 'pl')) lang = saved; } catch (_) {}
+  const tr = v => (v && typeof v === 'object' && !Array.isArray(v) && ('en' in v || 'pl' in v)) ? (v[lang] ?? v.en ?? v.pl) : v;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Links go through the local opener (zed_opener.py): claude.ai blocks zed:// navigation, plain http opens in a new tab.
+  const opener = D.opener || 'http://127.0.0.1:17311';
+  const openUrl = (path, line, root) => opener + '/open?' + new URLSearchParams(Object.assign({ path }, line ? { line: String(line) } : {}, root ? { root } : {})).toString();
+  // Primary links open Zed directly through its zed:// scheme. The localhost opener is a secondary button.
+  const zedUrl = s => 'zed://file' + s.path + (s.line ? ':' + s.line : '');
+  const bridgeUrl = s => openUrl(s.path, s.line, s.root);
+  const loc = s => s.path + (s.line ? ':' + s.line : '');
+  // Inline markup: `code`, **bold**, [[n]] = link to step n (opens Zed).
+  const inline0 = t => esc(tr(t))
+    .replace(/`([^`]+)`/g, (m, c) => {
+      const n = (D.symbols || {})[c];
+      return n && steps[n]
+        ? `<a class="ref sym" target="_blank" rel="noopener" href="${esc(zedUrl(steps[n]))}" title="${esc(loc(steps[n]))}"><code>${c}</code></a>`
+        : `<code>${c}</code>`;
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[\[(\d+)\]\]/g, (m, n) => steps[n]
+      ? `<a class="ref" target="_blank" rel="noopener" href="${esc(zedUrl(steps[n]))}" title="${esc(loc(steps[n]))}">${UI[lang].step} ${n}</a>`
+      : `${UI[lang].step} ${n}`);
+
+  // ---- Nested cards -------------------------------------------------------
+  const G = D.glossary || {};
+  const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let linkRe = null, linkMap = {}, linkLang = null;
+  const buildLinker = () => {
+    linkMap = {}; const al = [];
+    Object.entries(G).forEach(([id, g]) => (tr(g.aliases) || [tr(g.title)]).forEach(a => { linkMap[a.toLowerCase()] = id; al.push(a); }));
+    al.sort((a, b) => b.length - a.length);
+    linkRe = al.length ? new RegExp('(?<![\\p{L}\\p{N}_-])(' + al.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}_-])', 'giu') : null;
+    linkLang = lang;
+  };
+  const linkify = (h, selfId, once) => {
+    if (linkLang !== lang) buildLinker();
+    if (!linkRe) return h;
+    const seen = new Set(); let inA = 0;
+    return h.split(/(<[^>]+>)/).map(part => {
+      if (part[0] === '<') { if (/^<a[\s>]/.test(part)) inA++; else if (/^<\/a>/.test(part)) inA--; return part; }
+      if (inA) return part;
+      return part.replace(linkRe, m => {
+        const id = linkMap[m.toLowerCase()];
+        if (!id || id === selfId || (once && seen.has(id))) return m;
+        seen.add(id);
+        return `<span class="t" data-t="${id}" tabindex="0">${m}</span>`;
+      });
+    }).join('');
+  };
+  const inline = (t, selfId, once) => linkify(inline0(t), selfId, once);
+  const hue = str => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+  const stack = [];
+  const closeFrom = l => { while (stack.length > l) { const x = stack.pop(); x.cardEl.remove(); x.triggerEl.classList.remove('open'); } };
+  const place = (trig, card, level) => {
+    const vw = innerWidth, vh = innerHeight, w = card.offsetWidth, h = card.offsetHeight, r = trig.getBoundingClientRect();
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+    const below = () => {
+      let top = r.bottom + 10;
+      if (top + h > vh - 8) top = r.top - 10 - h;
+      if (top < 8) top = Math.max(8, vh - 8 - h);
+      return [clamp(r.left + r.width / 2 - w / 2, 8, vw - w - 8), top];
+    };
+    let pos;
+    if (level === 0) pos = below();
+    else {
+      const pr = stack[level - 1].cardEl.getBoundingClientRect();
+      let left = pr.right + 8;
+      if (left + w > vw - 8) left = pr.left - 8 - w;
+      pos = left < 8 ? below() : [left, clamp(r.top, 8, vh - 8 - h)];
+    }
+    card.style.left = pos[0] + 'px'; card.style.top = pos[1] + 'px';
+  };
+  const openCard = trig => {
+    const id = trig.dataset.t, g = G[id]; if (!g) return;
+    const parent = trig.closest('.card'), level = parent ? +parent.dataset.level + 1 : 0;
+    if (stack[level] && stack[level].triggerEl === trig) { closeFrom(level + 1); return; }
+    closeFrom(level);
+    const card = document.createElement('div');
+    card.className = 'card'; card.setAttribute('role', 'tooltip'); card.dataset.level = level;
+    card.style.setProperty('--acc', `hsl(${hue(id)} 55% 45%)`);
+    const refs = (g.refs || []).filter(n => steps[n]).map(n => `<a target="_blank" rel="noopener" href="${esc(zedUrl(steps[n]))}" title="${esc(loc(steps[n]))}">${UI[lang].step} ${n} · ${esc(tr(steps[n].label) || '')}</a>`).join('');
+    card.innerHTML = `<div class="ckind">${esc(tr(g.kind))}</div><div class="ctitle">${esc(tr(g.title))}</div>`
+      + `<p>${inline(g.body, id, true)}</p>`
+      + (g.example ? (() => {
+          const ex = typeof g.example === 'string' ? { code: g.example } : g.example;
+          const st = ex.step && steps[ex.step];
+          return `<div class="cex"><div class="cexcap">${esc(tr(ex.caption) || (lang === 'pl' ? 'Przykład' : 'Example'))}${st ? ` <a target="_blank" rel="noopener" href="${esc(zedUrl(st))}" title="${esc(loc(st))}">${esc(tr(st.label) || '')}</a>` : ''}</div><pre>${esc(tr(ex.code))}</pre></div>`;
+        })() : '')
+      + (refs ? `<div class="crefs">${refs}</div>` : '');
+    card.style.zIndex = 10 + level;
+    card.style.visibility = 'hidden'; document.body.appendChild(card);
+    stack[level] = { triggerEl: trig, cardEl: card };
+    trig.classList.add('open');
+    place(trig, card, level);
+    card.style.visibility = '';
+  };
+
+  (D.sections || []).forEach(sec => (sec.blocks || []).forEach(b => {
+    if (b.type === 'steps') b.items.forEach(s => { steps[s.n] = s; });
+  }));
+
+  const block = b => {
+    const L = UI[lang];
+    switch (b.type) {
+      case 'text': return `<p>${inline(b.text)}</p>`;
+      case 'steps': return `<div class="steps">${b.items.map(s => `
+        <div class="step" id="step-${s.n}">
+          <div class="num">${s.n}</div>
+          <div class="body">
+            <a class="loc" target="_blank" rel="noopener" href="${esc(zedUrl(s))}" title="${esc(L.open)}">${esc(tr(s.label) || loc(s))}</a>
+            ${s.repo ? `<div class="repo">${esc(tr(s.repo))}</div>` : ''}
+            <div class="what">${inline(s.what)}</div>
+          </div>
+          <div class="acts">
+            <a class="bridge" target="_blank" rel="noopener" href="${esc(bridgeUrl(s))}" title="${esc(L.bridgeTip)}">${esc(L.bridge)}</a>
+            <button class="copy" type="button" data-copy="${esc(loc(s))}">${esc(L.copy)}</button>
+          </div>
+        </div>`).join('')}</div>`;
+      case 'flow': return `<ol class="flow">${b.items.map(i => `<li>${inline(i)}</li>`).join('')}</ol>`;
+      case 'callout': return `<div class="callout ${esc(b.kind || 'next')}"><strong>${esc(tr(b.title))}</strong>${(b.items || [b.text]).map(t => `<p>${inline(t)}</p>`).join('')}</div>`;
+      case 'table': return `<div class="tablewrap"><table><thead><tr>${b.columns.map(c => `<th>${esc(tr(c))}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => {
+          if (c && typeof c === 'object' && c.pill) return `<td><span class="pill ${esc(c.pill)}">${esc(tr(c.text))}</span>${c.note ? ' ' + inline(c.note) : ''}</td>`;
+          return `<td>${inline(c)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+      default: return '';
+    }
+  };
+
+  const render = () => {
+    closeFrom(0);
+    document.documentElement.lang = lang;
+    document.getElementById('app').innerHTML = `
+      <header>
+        <div class="toprow">
+          ${D.eyebrow ? `<div class="eyebrow">${esc(tr(D.eyebrow))}</div>` : '<span></span>'}
+          ${hasPl ? `<div class="lang" role="group" aria-label="Language">${['en', 'pl'].map(l => `<button type="button" data-lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('')}</div>` : ''}
+        </div>
+        <h1>${esc(tr(D.title))}</h1>
+        ${D.lede ? `<p class="lede">${inline(D.lede)}</p>` : ''}
+      </header>
+      ${(D.sections || []).map(sec => `
+        <section id="sec-${esc(sec.id || '')}">
+          <h2>${sec.id ? `<span class="sid">${esc(sec.id)}</span>` : ''}${esc(tr(sec.heading))}</h2>
+          ${(sec.blocks || []).map(block).join('')}
+        </section>`).join('')}
+      <details class="setup">
+        <summary>${esc(UI[lang].teamT)}</summary>
+        <p>${esc(UI[lang].teamP)}</p>
+        <div class="promptwrap">
+          <button class="copy" type="button" data-copy="${esc(TEAM_PROMPT)}">${esc(UI[lang].copyPrompt)}</button>
+          <pre><code>${esc(TEAM_PROMPT)}</code></pre>
+        </div>
+      </details>
+      <footer>
+        <div>${UI[lang].foot.replace('{s}', esc(scheme))}</div>
+        ${D.footer ? `<div>${inline(D.footer)}</div>` : ''}
+      </footer>`;
+  };
+  render();
+
+  const toast = document.getElementById('toast');
+  let t;
+  const show = msg => { toast.textContent = msg; toast.hidden = false; clearTimeout(t); t = setTimeout(() => { toast.hidden = true; }, 1600); };
+  document.addEventListener('click', e => {
+    const lb = e.target.closest('button[data-lang]');
+    if (lb) {
+      lang = lb.dataset.lang;
+      try { localStorage.setItem('walkthrough-lang', lang); } catch (_) {}
+      render();
+      return;
+    }
+    const btn = e.target.closest('button.copy');
+    if (!btn) return;
+    const text = btn.dataset.copy;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents((btn.closest('.step') || btn.parentElement).querySelector('.loc, code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show(UI[lang].select); };
+    try { navigator.clipboard.writeText(text).then(() => show(UI[lang].copied), fallback); } catch (_) { fallback(); }
+  });
+  // Nested-card behaviour: delegated hover/focus/tap with shared timer.
+  let timer = null, mouseDown = false;
+  const isTouch = e => e.pointerType === 'touch';
+  document.addEventListener('pointerdown', () => { mouseDown = true; setTimeout(() => { mouseDown = false; }, 0); }, true);
+  document.addEventListener('pointerover', e => {
+    if (isTouch(e)) return;
+    clearTimeout(timer);
+    const trig = e.target.closest('.t'), card = e.target.closest('.card');
+    if (trig) timer = setTimeout(() => openCard(trig), trig.closest('.card') ? 120 : 40);
+    else if (card) timer = setTimeout(() => closeFrom(+card.dataset.level + 1), 450);
+    else if (stack.length) timer = setTimeout(() => closeFrom(0), 300);
+  });
+  document.addEventListener('click', e => {
+    const trig = e.target.closest('.t');
+    if (trig) { clearTimeout(timer); openCard(trig); return; }
+    if (!e.target.closest('.card')) closeFrom(0);
+  });
+  document.addEventListener('focusin', e => { const trig = e.target.closest && e.target.closest('.t'); if (trig && !mouseDown) openCard(trig); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !stack.length) return;
+    const x = stack[stack.length - 1]; closeFrom(stack.length - 1); x.triggerEl.focus({ preventScroll: true });
+  });
+  addEventListener('scroll', () => { if (!stack.length) return; closeFrom(1); if (stack[0]) place(stack[0].triggerEl, stack[0].cardEl, 0); }, true);
+  addEventListener('resize', () => closeFrom(0));
+})();
+</script>
